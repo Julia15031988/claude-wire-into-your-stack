@@ -3,5 +3,18 @@
     "allow": [
       "mcp__filesystem__read_text_file"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-npm-publish.js\""
+          }
+        ]
+      }
+    ]
   }
 }
